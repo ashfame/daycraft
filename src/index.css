@@ -1,0 +1,569 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+  line-height: 1.45;
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbarSpacer {
+  flex: 1;
+  min-width: 0.5rem;
+}
+
+.layoutToggle {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.layoutToggle button {
+  border: none;
+  background: #fff;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.layoutToggle button.isActive {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.btnPrimary,
+.btnSecondary,
+.btnDanger {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+}
+
+.btnPrimary {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.btnPrimary:hover {
+  background: #1e40af;
+}
+
+.btnSecondary {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.btnDanger {
+  background: #b91c1c;
+  color: #fff;
+}
+
+.btnDanger:hover {
+  background: #991b1b;
+}
+
+.tripCombo {
+  position: relative;
+  min-width: 220px;
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.tripComboButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tripComboLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tripComboChevron {
+  opacity: 0.6;
+}
+
+.tripComboMenu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.tripComboEmpty {
+  padding: 0.75rem 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.tripComboOption,
+.tripComboManage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tripComboOption:hover,
+.tripComboManage:hover,
+.tripComboOption.isHighlight,
+.tripComboManage.isHighlight {
+  background: #eff6ff;
+}
+
+.tripComboName {
+  font-weight: 600;
+}
+
+.tripComboSub {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.tripComboDivider {
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.tripComboManage {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.tripHeader {
+  margin-bottom: 1rem;
+}
+
+.tripHeaderClick {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px dashed transparent;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tripHeaderClick:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.tripHeaderTitle {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.tripHeaderDates {
+  margin: 0;
+  color: #334155;
+}
+
+.tripHeaderHint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.horizontalStrip {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  align-items: stretch;
+}
+
+.dayCard {
+  flex: 0 0 280px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dayCard.isDragging {
+  opacity: 0.85;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.dayCardHead {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.dragHandle {
+  cursor: grab;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: #64748b;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.dayCardTitles {
+  flex: 1;
+}
+
+.dayCardLine1 {
+  font-weight: 600;
+}
+
+.dayCardLine2 {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.dayNotes {
+  width: 100%;
+  resize: vertical;
+  min-height: 5rem;
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.dayTravel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.dayTravelCompact .fieldInline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fieldInline input,
+.fieldInline select {
+  font: inherit;
+  padding: 0.25rem 0.35rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.calendarScroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.calFlex {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  min-width: min-content;
+}
+
+.calWeekAxis {
+  flex: 0 0 168px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+}
+
+.calCorner {
+  min-height: 48px;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.calRowLabel {
+  min-height: 120px;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.calCol {
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.calCol.isDragging {
+  opacity: 0.9;
+}
+
+.calColHead {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.35rem 0.5rem;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.calCell {
+  min-height: 120px;
+  padding: 0.4rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.calCellDate {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.calNotes {
+  min-height: 3rem;
+  font-size: 0.85rem;
+}
+
+.dialogOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.dialogPanel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+.dialogPanelNarrow {
+  max-width: 400px;
+}
+
+.dialogPanel h2 {
+  margin-top: 0;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.field span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.field input {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.fieldRow {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fieldRow .field {
+  flex: 1 1 140px;
+}
+
+.fieldError {
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.emptyState,
+.emptyHint {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.manageList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.manageCard {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.manageCardFields {
+  flex: 1 1 280px;
+}
+
+.manageCardActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.manageMeta {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0.25rem 0 0;
+}
+
+.pageHeader h1 {
+  margin: 0.5rem 0;
+}
+
+.pageLead {
+  color: #64748b;
+  max-width: 52ch;
+}
+
+.linkBack {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.linkBack:hover {
+  text-decoration: underline;
+}
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .noPrint {
+    display: none !important;
+  }
+
+  .printOnly {
+    display: block !important;
+    padding: 0.5rem;
+  }
+
+  .printDates {
+    margin-top: 0;
+  }
+
+  .printDays {
+    padding-left: 1.25rem;
+  }
+
+  .printNotes,
+  .printTravel {
+    margin: 0.35rem 0 0;
+    white-space: pre-wrap;
+  }
+
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+}
